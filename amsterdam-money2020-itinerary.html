@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amsterdam · Money20/20 · June 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0d;
+    --cream: #f5f1ea;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --rust: #b5432a;
+    --teal: #2a6b7c;
+    --teal-light: #d4eaf0;
+    --slate: #3d4a52;
+    --muted: #8a8880;
+    --border: #d8d2c8;
+    --white: #fefcf8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── Header ── */
+  .hero {
+    background: var(--ink);
+    color: var(--white);
+    padding: 56px 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(42,107,124,0.15) 0%, transparent 55%);
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    margin-bottom: 36px;
+    max-width: 560px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .meta-pill .icon { opacity: 0.7; }
+
+  /* ── Nav tabs ── */
+  .nav-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    padding: 16px 22px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-btn:hover { color: var(--ink); }
+  .nav-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+
+  /* ── Sections ── */
+  .section { display: none; padding: 40px; max-width: 900px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  .section-header {
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .section-header p { color: var(--muted); font-size: 14px; }
+
+  /* ── Day cards ── */
+  .day-block { margin-bottom: 40px; }
+  .day-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .day-badge {
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+  }
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .event {
+    position: relative;
+    margin-bottom: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    transition: box-shadow 0.2s;
+  }
+  .event:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+  .event::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 20px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+    border: 2px solid var(--white);
+  }
+  .event.keynote::before { background: var(--gold); }
+  .event.session::before { background: var(--teal); }
+  .event.booth::before { background: var(--rust); }
+  .event.social::before { background: #7c6fa0; }
+  .event.travel::before { background: var(--slate); }
+
+  .event-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .event-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .tag-keynote { background: #fdf3d8; color: #8a6200; }
+  .tag-session { background: var(--teal-light); color: var(--teal); }
+  .tag-booth { background: #fbe9e5; color: var(--rust); }
+  .tag-social { background: #ede8f5; color: #5a4a82; }
+  .tag-travel { background: #e5e8ec; color: var(--slate); }
+  .tag-lunch { background: #e8f5e9; color: #2d6a2f; }
+
+  .event-detail { font-size: 13px; color: var(--slate); line-height: 1.5; }
+  .event-speaker { font-size: 12px; color: var(--muted); margin-top: 4px; font-style: italic; }
+
+  /* ── Booths / Exhibitors ── */
+  .booth-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .booth-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    transition: box-shadow 0.2s;
+  }
+  .booth-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+  .booth-cat {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .booth-name { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .booth-desc { font-size: 13px; color: var(--slate); line-height: 1.5; }
+
+  /* ── Restaurants / Sights ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .rec-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .rec-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.09); }
+  .rec-card-header {
+    padding: 20px 20px 0;
+  }
+  .rec-card-emoji { font-size: 28px; margin-bottom: 10px; }
+  .rec-card-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .rec-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .rec-card-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .rec-card-body {
+    padding: 0 20px 20px;
+    font-size: 13px;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+  .rec-card-tip {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: var(--cream);
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ── Tips ── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .tip-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .tip-icon { font-size: 24px; margin-bottom: 10px; }
+  .tip-title { font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+  .tip-text { font-size: 13px; color: var(--slate); line-height: 1.55; }
+
+  /* ── Info banner ── */
+  .info-banner {
+    background: var(--teal-light);
+    border: 1px solid #a8ccd6;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    font-size: 13px;
+    color: var(--teal);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .info-banner .icon { font-size: 18px; flex-shrink: 0; }
+
+  /* ── Warning ── */
+  .warn-banner {
+    background: #fdf6e3;
+    border: 1px solid #e8d5a3;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #7a5e00;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  h3.subsection {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin: 32px 0 16px;
+    color: var(--ink);
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 36px 20px 32px; }
+    .section { padding: 28px 20px; }
+    .hero-meta { gap: 12px; }
+    .meta-pill { font-size: 12px; padding: 6px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Trip Itinerary · Prepared May 2026</div>
+    <h1>Amsterdam &<br><span>Money20/20</span></h1>
+    <p class="hero-sub">Your complete guide — conference sessions, expo floor, dining, and sightseeing for 1–5 June 2026.</p>
+    <div class="hero-meta">
+      <div class="meta-pill"><span class="icon">✈️</span> BA436 · Dep. ~11am</div>
+      <div class="meta-pill"><span class="icon">🏨</span> Staying at RAI Amsterdam</div>
+      <div class="meta-pill"><span class="icon">📅</span> Mon 1 Jun – Fri 5 Jun</div>
+      <div class="meta-pill"><span class="icon">🎪</span> Money20/20 · 2–4 Jun</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav class="nav">
+    <button class="nav-btn active" onclick="show('overview')">Overview</button>
+    <button class="nav-btn" onclick="show('day1')">Mon 1 Jun</button>
+    <button class="nav-btn" onclick="show('day2')">Tue 2 Jun</button>
+    <button class="nav-btn" onclick="show('day3')">Wed 3 Jun</button>
+    <button class="nav-btn" onclick="show('day4')">Thu 4 Jun</button>
+    <button class="nav-btn" onclick="show('day5')">Fri 5 Jun</button>
+    <button class="nav-btn" onclick="show('booths')">Booths & Exhibitors</button>
+    <button class="nav-btn" onclick="show('food')">Food & Drink</button>
+    <button class="nav-btn" onclick="show('sights')">Sightseeing</button>
+    <button class="nav-btn" onclick="show('tips')">Practical Tips</button>
+  </nav>
+</div>
+
+<!-- ══════════ OVERVIEW ══════════ -->
+<div id="overview" class="section active">
+  <div class="section-header">
+    <h2>Trip at a Glance</h2>
+    <p>5 days · 3 conference days · evenings and bookend days for the city</p>
+  </div>
+
+  <div class="info-banner">
+    <span class="icon">ℹ️</span>
+    <div><strong>Money20/20 runs 2–4 June 2026.</strong> The detailed session agenda is live at <strong>europe.money2020.com/agenda/agenda</strong> but individual session times are dynamically loaded — check the site and the Connect App (powered by Experian) to build your personal schedule and book SmΔrtMeet sessions with solution providers before you arrive.</div>
+  </div>
+
+  <div class="warn-banner">
+    <span>⚠️</span>
+    <div>The 2026 event runs <strong>Tuesday 2 – Thursday 4 June</strong>, not the full week. Monday 1 June (arrival) and Friday 5 June (departure) are free days — perfect for sightseeing and recovery.</div>
+  </div>
+
+  <h3 class="subsection">The Four Content Pillars — 2026</h3>
+  <div class="booth-grid">
+    <div class="booth-card">
+      <div class="booth-cat">Pillar 1</div>
+      <div class="booth-name">🤖 AI & the Agentic Age</div>
+      <div class="booth-desc">What happens when AI acts, not asks? Autonomous systems rewriting financial decisions — from credit to customer service to compliance.</div>
+    </div>
+    <div class="booth-card">
+      <div class="booth-cat">Pillar 2</div>
+      <div class="booth-name">🔄 The Great Rebundling</div>
+      <div class="booth-desc">Fintech fragments reassembling into integrated financial empires. Embedded finance, super-apps, and the end of single-product fintechs.</div>
+    </div>
+    <div class="booth-card">
+      <div class="booth-cat">Pillar 3</div>
+      <div class="booth-name">⚡ Money Stack Rewired</div>
+      <div class="booth-desc">Stablecoins, tokenised deposits, digital identity, and new data architectures reshaping how value actually moves.</div>
+    </div>
+    <div class="booth-card">
+      <div class="booth-cat">Pillar 4</div>
+      <div class="booth-name">⚖️ Regulation in the Fast Lane</div>
+      <div class="booth-desc">MiCA, AMLA, Open Finance — policy is finally catching up with innovation. Who wins and who gets left behind?</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DAY 1 ══════════ -->
+<div id="day1" class="section">
+  <div class="section-header">
+    <h2>Monday 1 June · Arrival Day</h2>
+    <p>BA436 from Heathrow · Flight ~11am · Settle in and explore the city</p>
+  </div>
+
+  <div class="day-block">
+    <div class="timeline">
+
+      <div class="event travel">
+        <div class="event-time">~11:00 · Heathrow</div>
+        <div class="event-title">✈️ BA436 Departs <span class="tag tag-travel">TRAVEL</span></div>
+        <div class="event-detail">Check in online the night before. Schiphol is well connected to RAI via tram (line 5) or taxi (~25 min, ~€30–40).</div>
+      </div>
+
+      <div class="event travel">
+        <div class="event-time">~13:00 · Schiphol</div>
+        <div class="event-title">🛬 Arrive Amsterdam <span class="tag tag-travel">TRAVEL</span></div>
+        <div class="event-detail">Passport control, collect bags, transfer to RAI. Hotel check-in from ~15:00 typically.</div>
+      </div>
+
+      <div class="event social">
+        <div class="event-time">15:00–17:30 · Jordaan district</div>
+        <div class="event-title">🚲 Afternoon City Wander <span class="tag tag-social">EXPLORE</span></div>
+        <div class="event-detail">Rent bikes near RAI (MacBike or Swapfiets) and head into Jordaan — Amsterdam's most charming neighbourhood. Wind through the canal streets, pop into independent galleries, browse the Nine Streets shopping area. Stop at a canal-side café for a Dutch stroopwafel and coffee.</div>
+      </div>
+
+      <div class="event social">
+        <div class="event-time">17:30 · Vondelpark</div>
+        <div class="event-title">🌿 Vondelpark Stroll <span class="tag tag-social">EXPLORE</span></div>
+        <div class="event-detail">Just a short ride from Jordaan — 47 hectares of beautiful parkland, perfect for a late-afternoon walk and first photos of the trip. In early June the park is lush and buzzing with locals.</div>
+      </div>
+
+      <div class="event social">
+        <div class="event-time">20:00 · Dinner</div>
+        <div class="event-title">🍽️ Dinner: Flore or Singel 101 <span class="tag tag-social">DINING</span></div>
+        <div class="event-detail">Flore (two Michelin stars, zero dairy, hyper-local) for a special first-night treat, or Singel 101 for a more relaxed canal-house dining experience. Book in advance for either. See the Food & Drink tab for full details.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DAY 2 ══════════ -->
+<div id="day2" class="section">
+  <div class="section-header">
+    <h2>Tuesday 2 June · Conference Day 1</h2>
+    <p>Money20/20 opens · Policy20 Summit · Intersection Stage launches</p>
+  </div>
+
+  <div class="info-banner">
+    <span class="icon">📱</span>
+    <div>Download the <strong>Money20/20 Connect App</strong> before arriving and pre-book SmΔrtMeet sessions with exhibitors you want to see. The show floor gets busy from midday.</div>
+  </div>
+
+  <div class="day-block">
+    <div class="timeline">
+
+      <div class="event">
+        <div class="event-time">08:00</div>
+        <div class="event-title">☕ Registration & Breakfast Networking</div>
+        <div class="event-detail">Arrive early — registration queues build up. Grab the conference app badge, pick up your lanyard, and do a quick floor walkthrough before sessions begin.</div>
+      </div>
+
+      <div class="event keynote">
+        <div class="event-time">09:00 – Main Stage</div>
+        <div class="event-title">🎤 Opening Keynotes <span class="tag tag-keynote">KEYNOTE</span></div>
+        <div class="event-detail">Watch for opening addresses from the CEO of ABN AMRO (Marguerite Bérard), Mastercard Europe President Kelly Devine, and the ECB's digital euro leadership. These set the tone for the week and always contain major announcements.</div>
+        <div class="event-speaker">Main Stage · Do not miss</div>
+      </div>
+
+      <div class="event keynote">
+        <div class="event-time">~10:00 – Main Stage</div>
+        <div class="event-title">🚀 Revolut After the Banking Licence <span class="tag tag-keynote">KEYNOTE</span></div>
+        <div class="event-detail">Francesca Carlesi (CEO, Revolut) reveals the post-licence strategy for one of Europe's most disruptive fintechs. Critical for anyone interested in neobank scaling and the regulatory journey from startup to bank.</div>
+        <div class="event-speaker">Francesca Carlesi · Revolut</div>
+      </div>
+
+      <div class="event session">
+        <div class="event-time">~11:00 – Growth Stage</div>
+        <div class="event-title">📈 How Fintechs Are Rewriting the Business Banking Playbook <span class="tag tag-session">SESSION</span></div>
+        <div class="event-detail">Lucy Demery (Visa Commercial Solutions EU) and James Gibson (Revolut Business) explore how commercial payments are being reshaped through embedded finance and rapid product innovation. Highly relevant for digital startup scaling.</div>
+        <div class="event-speaker">Lucy Demery (Visa) · James Gibson (Revolut Business)</div>
+      </div>
+
+      <div class="event">
+        <div class="event-time">12:30</div>
+        <div class="event-title">🥗 Lunch Break + Exhibition Floor <span class="tag tag-lunch">LUNCH</span></div>
+        <div class="event-detail">Use lunch to walk the show floor — booths are quieter when most people are eating. Good time to visit target exhibitor stands without queuing. See the Booths tab for your priority list.</div>
+      </div>
+
+      <div class="event session">
+        <div class="event-time">~14:00 – Orbital Stage</div>
+        <div class="event-title">🤖 AI Takes the Wheel: The New Power Dynamic in Financial Decisions <span class="tag tag-session">SESSION</span></div>
+        <div class="event-detail">One of the most anticipated 2026 sessions. Explores how AI is moving from features to autonomous financial decision-making systems — scaling agentic AI responsibly, from design to deployment. Directly relevant to AI automation tools for scaling businesses.</div>
+        <div class="event-speaker">Maik Taro Wehmeyer (Taktile) · Moderated by Rana Yared (Balderton Capital)</div>
+      </div>
+
+      <div class="event session">
+        <div class="event-time">~15:30 – Intersection Stage</div>
+        <div class="event-title">💰 Europe's Institutional Crypto Advantage <span class="tag tag-session">SESSION</span></div>
+        <div class="event-detail">Europe has entered a new phase in digital assets. Examines how MiCA-driven regulation is actually accelerating institutional adoption — a must for anyone tracking stablecoins or digital asset infrastructure.</div>
+        <div class="event-speaker">Simone Maini (Elliptic) · Michael Shaulov (Fireblocks) · Jay Wilson (AlbionVC)</div>
+      </div>
+
+      <div class="event">
+        <div class="event-time">~17:00</div>
+        <div class="event-title">🎪 Startup Hub & Pitch Competition <span class="tag tag-session">EXPLORE</span></div>
+        <div class="event-detail">The expanded Startup Hub is a goldmine for spotting early-stage tools for digital scaling. Last year's competition winner Sinpex is back. Look out for AI automation, payment infra, and growth tooling startups pitching live.</div>
+      </div>
+
+      <div class="event social">
+        <div class="event-time">Evening</div>
+        <div class="event-title">🥂 Day 1 Industry Evening <span class="tag tag-social">NETWORKING</span></div>
+        <div class="event-detail">Money20/20 always hosts high-quality side events on Day 1. Check the Money20/20 app for official and sponsor-hosted evening events — often better for networking than the main conference floor. Many exhibitors host private dinners — accept invitations selectively.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DAY 3 ══════════ -->
+<div id="day3" class="section">
+  <div class="section-header">
+    <h2>Wednesday 3 June · Conference Day 2</h2>
+    <p>Payments deep-dives · AI automation · Startup pitches</p>
+  </div>
+
+  <div class="day-block">
+    <div class="timeline">
+
+      <div class="event keynote">
+        <div class="event-time">09:00 – Main Stage</div>
+        <div class="event-title">🌍 The Geopolitics of Money: Building the Rails of the Future Digital Economy <span class="tag tag-keynote">KEYNOTE</span></div>
+        <div class="event-detail">How identity and payments are becoming levers of modern geopolitical power. Covers resilient, interoperable digital payment rails, SME growth through digital infrastructure, and fraud prevention by design. Broad strategic relevance.</div>
+        <div class="event-speaker">Sovan Shatpathy (Oracle) · Ailish Campbell (Mastercard) · Louise Beaumont (Smart Data Council)</div>
+      </div>
+
+      <div class="event session">
+        <div class="event-time">~10:30 – Growth Stage</div>
+        <div class="event-title">🏦 The Tokenised Bank: Disruption or Distraction? <span class="tag tag-session">SESSION</span></div>
+        <div class="event-detail">Are tokenised deposits and stablecoin rails actually reshaping banking today, or is it still hype? A grounded take on what's real vs noise — ideal for forming views on the stablecoin/payments infrastructure space.</div>
+      </div>
+
+      <div class="event session">
+        <div class="event-time">~11:30 – AI Stage</div>
+        <div class="event-title">🛡️ Fighting Deepfakes: A Bank's Year on the Front Line <span class="tag tag-session">SESSION</span></div>
+        <div class="event-detail">72% of business leaders expect AI-generated fraud to be a major operational challenge by 2026. After a year defending against deepfake attacks, what actually worked? Highly practical for anyone building or scaling digital financial products.</div>
+      </div>
+
+      <div class="event">
+        <div class="event-time">12:30</div>
+        <div class="event-title">🥗 Lunch + Targeted Booth Visits <span class="tag tag-lunch">LUNCH</span></div>
+        <div class="event-detail">Prioritise any remaining SmΔrtMeet appointments. Check the Booths tab for priority exhibitors. This is typically the best day to see the big-name booths (Stripe, Adyen, Visa, Mastercard) as they're staffed with senior product people mid-conference.</div>
+      </div>
+
+      <div class="event session">
+        <div class="event-time">~14:00 – MoneyLab</div>
+        <div class="event-title">🛠️ MoneyLab Workshop (Your Choice) <span class="tag tag-session">WORKSHOP</span></div>
+        <div class="event-detail">MoneyLab workshops are small-group, hands-on sessions for practical problem solving. Look for ones covering AI in payments, embedded finance for startups, or regulatory compliance automation. Require advance sign-up via the Connect App.</div>
+      </div>
+
+      <div class="event session">
+        <div class="event-time">~15:30 – Intersection Stage</div>
+        <div class="event-title">🌐 The Intersection: TradFi Meets DeFi <span class="tag tag-session">SESSION</span></div>
+        <div class="event-detail">The new 2026 flagship stage where Kraken, Fireblocks, Ripple, Flutterwave and others debate the convergence of institutional finance and decentralised networks. Features Arjun Sethi (Co-CEO, Kraken) and Olugbenga Agboola (CEO, Flutterwave).</div>
+        <div class="event-speaker">Arjun Sethi (Kraken) · Cassie Craddock (Ripple) · Mark Jennings (Gemini)</div>
+      </div>
+
+      <div class="event social">
+        <div class="event-time">19:30</div>
+        <div class="event-title">🍷 Dinner: Daalder or BAK <span class="tag tag-social">DINING</span></div>
+        <div class="event-detail">Daalder (Michelin-starred, Indonesian influences, nightclub atmosphere) is a great mid-conference dinner for a group. BAK (Thu–Sun only, in a converted warehouse) is the more special option if timing allows. See the Food & Drink tab.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DAY 4 ══════════ -->
+<div id="day4" class="section">
+  <div class="section-header">
+    <h2>Thursday 4 June · Conference Day 3</h2>
+    <p>Final keynotes · Marketing Thursday · Closing networking</p>
+  </div>
+
+  <div class="day-block">
+    <div class="timeline">
+
+      <div class="event keynote">
+        <div class="event-time">09:00 – Main Stage</div>
+        <div class="event-title">🎯 Final Day Keynotes <span class="tag tag-keynote">KEYNOTE</span></div>
+        <div class="event-detail">BBVA CEO Onur Genç typically headlines final-day content. Simonas Krėpšta (AMLA Executive Board Member) is expected to give an important regulatory address — essential for YSI's compliance-adjacent work. Don't skip the morning session even if tired.</div>
+        <div class="event-speaker">Onur Genç (BBVA) · Simonas Krėpšta (AMLA) · Sarah Wynn-Williams (Tech & Policy Expert)</div>
+      </div>
+
+      <div class="event session">
+        <div class="event-time">~10:30 – Growth Stage</div>
+        <div class="event-title">📣 Marketing Thursday: Growth Channels for Fintech Startups <span class="tag tag-session">SESSION</span></div>
+        <div class="event-detail">A dedicated marketing track on Day 3 — covering customer acquisition, brand building, and growth tools for digital-first businesses. Useful cross-over with Ocushield's D2C and YSI's player acquisition challenges.</div>
+      </div>
+
+      <div class="event session">
+        <div class="event-time">~11:30 – Orbital Stage</div>
+        <div class="event-title">💼 Trailblazers: Real Stories Behind Reaching the C-Suite <span class="tag tag-session">SESSION</span></div>
+        <div class="event-detail">Bold career insights from fintech leaders — less technical but high value for team culture and leadership perspective. Good session to attend while processing everything from the week.</div>
+        <div class="event-speaker">Moderated by Michelle Beyo (Finavator)</div>
+      </div>
+
+      <div class="event">
+        <div class="event-time">12:30</div>
+        <div class="event-title">🥗 Final Lunch + Last Booths <span class="tag tag-lunch">LUNCH</span></div>
+        <div class="event-detail">Last chance to collect materials, swap cards, confirm follow-up meetings. Exhibitors often become more deal-focused and willing to talk pricing/partnership on the final afternoon.</div>
+      </div>
+
+      <div class="event session">
+        <div class="event-time">~14:00 – Startup Hub</div>
+        <div class="event-title">🏆 Startup Pitch Competition Final <span class="tag tag-session">SESSION</span></div>
+        <div class="event-detail">The live pitch competition final — great for spotting the next wave of fintech tools. Last year's winner Sinpex returns with a stronger presence. Look for AI automation and payments infrastructure startups.</div>
+      </div>
+
+      <div class="event social">
+        <div class="event-time">~17:00</div>
+        <div class="event-title">🎊 Closing Networking / Money Awards <span class="tag tag-social">NETWORKING</span></div>
+        <div class="event-detail">The final evening is typically the biggest networking event of the conference. Stay for the closing drinks — some of the best conversations of the week happen after the sessions end.</div>
+      </div>
+
+      <div class="event social">
+        <div class="event-time">20:30</div>
+        <div class="event-title">🍽️ Closing Dinner <span class="tag tag-social">DINING</span></div>
+        <div class="event-detail">Consider Jansz (Pulitzer Hotel, relaxed elegance, great Dutch food) or the more buzzy Bridges (Sofitel, sustainable seafood tasting menu) for a celebratory end-of-conference dinner. Both are away from the RAI area — a nice change of scene.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DAY 5 ══════════ -->
+<div id="day5" class="section">
+  <div class="section-header">
+    <h2>Friday 5 June · Departure Day</h2>
+    <p>Morning in the city · Early-ish flight home</p>
+  </div>
+
+  <div class="day-block">
+    <div class="timeline">
+
+      <div class="event">
+        <div class="event-time">09:00</div>
+        <div class="event-title">🏛️ Morning Museum Visit</div>
+        <div class="event-detail">The Rijksmuseum and Van Gogh Museum open at 09:00 — book timed entry tickets online in advance (they do sell out). The Rijksmuseum is 15 minutes by tram from RAI. Even an hour here is worthwhile for Rembrandt and Vermeer masterpieces.</div>
+      </div>
+
+      <div class="event social">
+        <div class="event-time">11:00</div>
+        <div class="event-title">☕ Canal-side Brunch <span class="tag tag-social">DINING</span></div>
+        <div class="event-detail">Grab brunch at Dignita Hoftuin (Nieuwe Spiegelstraat) — a beautiful garden restaurant known for its atmosphere and quality food. Or stop at a café in the Jordaan for a final Dutch coffee and apple cake (appelgebak).</div>
+      </div>
+
+      <div class="event travel">
+        <div class="event-time">13:00</div>
+        <div class="event-title">🧳 Check Out & Head to Schiphol <span class="tag tag-travel">TRAVEL</span></div>
+        <div class="event-detail">Allow at least 2 hours before your flight. Schiphol is 20 min by tram/train from city centre, or ~25 min by taxi. The airport has excellent shopping if you want Dutch gifts (Gouda, stroopwafels, Delft Blue ceramics).</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ BOOTHS ══════════ -->
+<div id="booths" class="section">
+  <div class="section-header">
+    <h2>Priority Booths & Exhibitors</h2>
+    <p>Curated for payments, fintech, AI automation, and startup scaling tools</p>
+  </div>
+
+  <div class="info-banner">
+    <span class="icon">💡</span>
+    <div>Use the <strong>SmΔrtMeet programme</strong> to pre-book structured meetings with solution providers before you arrive. The 330+ exhibitors at 2026 include banks, fintechs, AI vendors, RegTech, and infrastructure providers. Confirm the final exhibitor list at europe.money2020.com nearer the date.</div>
+  </div>
+
+  <h3 class="subsection">💳 Payments Infrastructure</h3>
+  <div class="booth-grid">
+    <div class="booth-card">
+      <div class="booth-cat">Payments</div>
+      <div class="booth-name">Adyen</div>
+      <div class="booth-desc">Global payments platform for unified commerce. Alexa von Bismarck (President EMEA) is speaking — visit the booth to discuss their startup and growth-stage merchant solutions.</div>
+    </div>
+    <div class="booth-card">
+      <div class="booth-cat">Payments</div>
+      <div class="booth-name">Stripe</div>
+      <div class="booth-desc">CTO speaking on agentic AI tools (700 apps live with Stripe Agent Toolkit). Their startup and fintech partner programme is worth understanding if scaling payment flows.</div>
+    </div>
+    <div class="booth-card">
+      <div class="booth-cat">Payments Network</div>
+      <div class="booth-name">Mastercard</div>
+      <div class="booth-desc">Kelly Devine (President, Europe) is a confirmed keynote speaker. Booth covers cross-border payments, digital identity, and their startup partnership programmes.</div>
+    </div>
+    <div class="booth-card">
+      <div class="booth-cat">Payments</div>
+      <div class="booth-name">Visa</div>
+      <div class="booth-desc">Lucy Demery (SVP, Commercial Solutions EU) is speaking on fintech and business banking. Visa's booth covers their commercial card, embedded finance, and developer API stack.</div>
+    </div>
+    <div class="booth-card">
+      <div class="booth-cat">Pay-by-Bank / Open Banking</div>
+      <div class="booth-name">Token.io</div>
+      <div class="booth-desc">Just launched "Account on File" to boost pay-by-bank checkout conversion. Relevant if evaluating open banking payment alternatives for Ocushield's e-commerce checkout.</div>
+    </div>
+    <div class="booth-card">
+      <div class="booth-cat">Cross-border Payments</div>
+      <div class="booth-name">Ripple</div>
+      <div class="booth-desc">Cassie Craddock (VP & MD UK/Europe) speaking on the Intersection Stage. Ripple's cross-border payment rails and stablecoin infrastructure are increasingly used by regulated entities.</div>
+    </div>
+  </div>
+
+  <h3 class="subsection">🤖 AI Automation & Tools</h3>
+  <div class="booth-grid">
+    <div class="booth-card">
+      <div class="booth-cat">AI Decision-Making</div>
+      <div class="booth-name">Taktile</div>
+      <div class="booth-desc">Co-founder Maik Taro Wehmeyer presenting the keynote session on agentic AI in finance. Their platform automates complex financial decisions — worth a booth visit post-session.</div>
+    </div>
+    <div class="booth-card">
+      <div class="booth-cat">AI Identity & Fraud</div>
+      <div class="booth-name">AU10TIX</div>
+      <div class="booth-desc">Chief Partnerships Officer Carol Grunberg is speaking. AU10TIX covers AI-powered identity verification and deepfake fraud detection — relevant for YSI's KYC and fraud prevention stack.</div>
+    </div>
+    <div class="booth-cat-single booth-card">
+      <div class="booth-cat">AI Fraud Prevention</div>
+      <div class="booth-name">Experian Identity</div>
+      <div class="booth-desc">Powering the Money20/20 Connect App. Their fraud report shows 72% of leaders expect AI-generated fraud to be a major challenge. Their booth covers next-gen identity and fraud decisioning.</div>
+    </div>
+    <div class="booth-card">
+      <div class="booth-cat">Blockchain Intelligence</div>
+      <div class="booth-name">Elliptic</div>
+      <div class="booth-desc">CEO Simone Maini presenting on institutional crypto and compliance. Their blockchain analytics are increasingly standard for regulated crypto/stablecoin activity.</div>
+    </div>
+  </div>
+
+  <h3 class="subsection">🚀 Startup Scaling Tools</h3>
+  <div class="booth-grid">
+    <div class="booth-card">
+      <div class="booth-cat">Digital Assets Infra</div>
+      <div class="booth-name">Fireblocks</div>
+      <div class="booth-desc">CEO Michael Shaulov presenting on institutional crypto. Their digital asset infrastructure is the behind-the-scenes plumbing for many regulated fintech products.</div>
+    </div>
+    <div class="booth-card">
+      <div class="booth-cat">Startup Hub</div>
+      <div class="booth-name">Sinpex (2025 winner)</div>
+      <div class="booth-desc">Last year's pitch competition winner, returning with a bigger presence. Worth understanding what they've built — pitch competition winners typically solve genuine friction points.</div>
+    </div>
+    <div class="booth-card">
+      <div class="booth-cat">Neobanking</div>
+      <div class="booth-name">Revolut Business</div>
+      <div class="booth-desc">James Gibson (Head of Revolut Business) speaking. Their multi-currency accounts, expense management, and API banking are widely used by digital startups scaling internationally.</div>
+    </div>
+    <div class="booth-card">
+      <div class="booth-cat">Pan-African Payments</div>
+      <div class="booth-name">Flutterwave</div>
+      <div class="booth-desc">Founder & CEO Olugbenga Agboola speaking on the Intersection Stage. If YSI or Ocushield has any emerging market payment ambitions, this is a key conversation.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FOOD ══════════ -->
+<div id="food" class="section">
+  <div class="section-header">
+    <h2>Food & Drink</h2>
+    <p>From Michelin-starred tasting menus to casual Dutch classics — something for every evening</p>
+  </div>
+
+  <div class="warn-banner">
+    <span>📅</span>
+    <div>Amsterdam's top restaurants fill up fast, especially in June. <strong>Book all dinners before you travel</strong> — particularly Flore, Daalder, and BAK.</div>
+  </div>
+
+  <h3 class="subsection">⭐ Fine Dining</h3>
+  <div class="card-grid">
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">🌿</div>
+        <div class="rec-card-label">Fine Dining · 2 Michelin Stars + Green Star</div>
+        <div class="rec-card-name">Flore</div>
+        <div class="rec-card-sub">Conscious fine dining · Zero dairy · Hyper-local</div>
+      </div>
+      <div class="rec-card-body">
+        Chef Bas van Kranen's extraordinary tasting menus — described as "pure, naked flavour." Fully organic, sustainably sourced, with exceptional presentation. One of the few two-star restaurants also holding the Michelin Green Star. A truly special experience for the right occasion.
+        <div class="rec-card-tip">💡 Best for: First-night dinner or end-of-conference celebration. Book 4–6 weeks ahead.</div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">🎶</div>
+        <div class="rec-card-label">Fine Dining · Michelin Star</div>
+        <div class="rec-card-name">Daalder</div>
+        <div class="rec-card-sub">Neon lights · Indonesian influences · Nightclub-meets-fine-dining</div>
+      </div>
+      <div class="rec-card-body">
+        Chef Dennis Huwaë breaks the fine dining mold completely. Street art décor, pulsing atmosphere, but serious Michelin-quality cooking with bold Indonesian-inspired flavours. Described as "the most exciting and unconventional Michelin experience in Amsterdam."
+        <div class="rec-card-tip">💡 Best for: Mid-conference group dinner — buzzy, memorable, great for conversation.</div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">🐟</div>
+        <div class="rec-card-label">Fine Dining · Hotel Restaurant</div>
+        <div class="rec-card-name">Bridges</div>
+        <div class="rec-card-sub">Sofitel Legend The Grand · Sustainable seafood tasting menu</div>
+      </div>
+      <div class="rec-card-body">
+        Executive Chef Meuwese's French-influenced tasting menus focus on sustainable North Sea seafood. Elegant setting inside one of Amsterdam's grandest hotels. The wine pairing is exceptional. Less experimental than Daalder, more classically refined.
+        <div class="rec-card-tip">💡 Best for: Client entertainment or a quieter, more formal dinner.</div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">🏭</div>
+        <div class="rec-card-label">Fine Dining · Thu–Sun Only</div>
+        <div class="rec-card-name">BAK</div>
+        <div class="rec-card-sub">Amsterdam Noord · Warehouse conversion · Ethical cuisine</div>
+      </div>
+      <div class="rec-card-body">
+        Up three flights in the Het Veem warehouse in Houthaven port area — require ringing a bell to enter, which adds to its secret charm. Innovative sustainable tasting menus (5, 7 or 9 courses). Outstanding vegetarian and vegan options alongside sustainable meat and fish.
+        <div class="rec-card-tip">💡 Open Thursday–Sunday. Perfect for conference Day 2 (Thursday) dinner with a view.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="subsection">🍽️ Relaxed & Mid-Range</h3>
+  <div class="card-grid">
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">🏡</div>
+        <div class="rec-card-label">Casual Fine Dining · Canal House</div>
+        <div class="rec-card-name">Singel 101</div>
+        <div class="rec-card-sub">17th-century canal house · 3–5 course chef's menu · from €37.50</div>
+      </div>
+      <div class="rec-card-body">
+        Family-owned (three sisters) and beautifully intimate. Seasonal, creative cooking in a gorgeous historic setting. Julia the host makes everyone feel genuinely welcome. Great value compared to the Michelin options. Perfect for arrival night or a relaxed evening.
+        <div class="rec-card-tip">💡 More affordable option that punches well above its price point.</div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">🌺</div>
+        <div class="rec-card-label">Indonesian · Plantage neighbourhood</div>
+        <div class="rec-card-name">Mama Makan</div>
+        <div class="rec-card-sub">Authentic Indonesian · Botanical cocktails · Rijsttafel specialist</div>
+      </div>
+      <div class="rec-card-body">
+        Genuine Indonesian rijsttafel (rice table) — a parade of small dishes that gives you the full breadth of the cuisine. Bold flavours, botanical cocktails, and a relaxed, warm atmosphere. A proper Amsterdam institution.
+        <div class="rec-card-tip">💡 Try the full rijsttafel for the table — it's the right call every time.</div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">☕</div>
+        <div class="rec-card-label">Garden Restaurant · All-Day</div>
+        <div class="rec-card-name">Dignita Hoftuin</div>
+        <div class="rec-card-sub">Nieuwe Spiegelstraat · Friendly service · Beautiful garden</div>
+      </div>
+      <div class="rec-card-body">
+        Known for its unique hidden-garden atmosphere, friendly staff, and genuinely delicious food. A popular choice for breakfast and lunch. Arrive early as it fills quickly. Perfect for a relaxed morning on the departure day.
+        <div class="rec-card-tip">💡 Best for: Friday morning brunch before heading to Schiphol.</div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">🏨</div>
+        <div class="rec-card-label">Hotel Restaurant · Pulitzer Hotel</div>
+        <div class="rec-card-name">Jansz</div>
+        <div class="rec-card-sub">Nine Streets location · Modern Dutch · Elegant all-day</div>
+      </div>
+      <div class="rec-card-body">
+        Part of the beautiful Pulitzer Hotel (five connected canal houses from the 1600s). Modern Dutch food done with care and elegance. A sophisticated, quieter alternative to the busier spots — good for a conference debrief dinner.
+        <div class="rec-card-tip">💡 Great choice for closing night — relaxed but refined, in a gorgeous setting.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="subsection">🍺 Dutch Drinks & Casual</h3>
+  <div class="card-grid">
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">🍺</div>
+        <div class="rec-card-label">Landmark Experience</div>
+        <div class="rec-card-name">Heineken Experience</div>
+        <div class="rec-card-sub">Former brewery · Tour + tasting · Near Rijksmuseum</div>
+      </div>
+      <div class="rec-card-body">
+        More fun than it sounds. The former Heineken brewery near the Rijksmuseum offers a well-produced tour of the brewing process, ending with fresh pours. Book timed entry. A classic Amsterdam afternoon activity if you have an hour to spare.
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">🫙</div>
+        <div class="rec-card-label">Dutch Classic</div>
+        <div class="rec-card-name">Stroopwafels & Rijsttafel</div>
+        <div class="rec-card-sub">Amsterdam street food essentials</div>
+      </div>
+      <div class="rec-card-body">
+        Don't leave without: a fresh stroopwafel from a market stall (Albert Cuyp Market is nearby), a serving of Dutch bitterballen at a proeflokal (traditional gin tasting room), and at least one rijsttafel. These are non-negotiable.
+        <div class="rec-card-tip">💡 Albert Cuyp Market is a 10-min cycle from RAI — great Saturday morning spot (but you're leaving Friday).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SIGHTS ══════════ -->
+<div id="sights" class="section">
+  <div class="section-header">
+    <h2>Sightseeing</h2>
+    <p>Amsterdam's best — concentrated into Monday and Friday, with evening options during conference days</p>
+  </div>
+
+  <div class="info-banner">
+    <span class="icon">🎟️</span>
+    <div>Book museum tickets in advance online — the Rijksmuseum, Van Gogh Museum, and Anne Frank House frequently sell out, especially in early June. The <strong>I Amsterdam City Card</strong> gives unlimited public transport and museum entry and may be worth it for Monday.</div>
+  </div>
+
+  <h3 class="subsection">🏛️ Must-See Museums</h3>
+  <div class="card-grid">
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">🖼️</div>
+        <div class="rec-card-label">World-Class Museum · Must-See</div>
+        <div class="rec-card-name">Rijksmuseum</div>
+        <div class="rec-card-sub">Museum Quarter · Rembrandt, Vermeer, Dutch Golden Age masterpieces</div>
+      </div>
+      <div class="rec-card-body">
+        Home to the largest collection of Dutch Golden Age art in the world — Rembrandt's Night Watch, Vermeer's The Milkmaid, and hundreds more. The building itself is an architectural masterpiece. Allow 2–3 hours minimum. 15 minutes by tram from RAI.
+        <div class="rec-card-tip">💡 Best for Friday morning — opens at 09:00. Book timed entry online.</div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">🌻</div>
+        <div class="rec-card-label">Iconic Museum · Museum Quarter</div>
+        <div class="rec-card-name">Van Gogh Museum</div>
+        <div class="rec-card-sub">World's largest Van Gogh collection · 200 paintings · 500 drawings</div>
+      </div>
+      <div class="rec-card-body">
+        The world's largest collection of works by Vincent van Gogh, plus his contemporaries — Gauguin, Monet, Toulouse-Lautrec. Personal effects and letters add real depth. Right next to the Rijksmuseum — you can do both in one morning.
+        <div class="rec-card-tip">💡 Book separately from Rijksmuseum. Both museums open at 09:00.</div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">✡️</div>
+        <div class="rec-card-label">Historic Site · City Centre</div>
+        <div class="rec-card-name">Anne Frank House</div>
+        <div class="rec-card-sub">Prinsengracht · Self-guided tour · Emotionally powerful</div>
+      </div>
+      <div class="rec-card-body">
+        One of Amsterdam's most visited and most important sites. A self-guided tour through the secret annex where Anne Frank and her family hid during WWII. Films, photographs, and personal items. Deeply moving — allow 1.5 hours and book well in advance.
+        <div class="rec-card-tip">💡 Sells out weeks ahead. Evening slots often have shorter queues.</div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">💡</div>
+        <div class="rec-card-label">Immersive Experience · Westergasterrein</div>
+        <div class="rec-card-name">Fabrique des Lumières</div>
+        <div class="rec-card-sub">Digital art immersion · Historic gasworks building · Jaw-dropping</div>
+      </div>
+      <div class="rec-card-body">
+        An immersive digital art experience where masterpieces come alive through projection-mapping across the huge walls of a historic industrial space. Running a Klimt/Van Gogh programme in 2026. Perfect for a conference evening when you want something different.
+        <div class="rec-card-tip">💡 Evening sessions available — good for Monday or after a lighter conference day.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="subsection">🚤 City Experiences</h3>
+  <div class="card-grid">
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">⛵</div>
+        <div class="rec-card-label">Iconic Experience · All Timings</div>
+        <div class="rec-card-name">Canal Cruise</div>
+        <div class="rec-card-sub">UNESCO World Heritage canals · Daytime or sunset</div>
+      </div>
+      <div class="rec-card-body">
+        Seeing Amsterdam from the water is one of the best ways to understand the city. The Canal Ring (Grachtengordel) is a UNESCO World Heritage Site of extraordinary beauty. Daytime open-boat tours are fun; private sunset cruises are special. Multiple operators near RAI and Centraal.
+        <div class="rec-card-tip">💡 Best on arrival day (Monday) — a wonderful introduction to the city.</div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">🚲</div>
+        <div class="rec-card-label">Essential Activity · Anytime</div>
+        <div class="rec-card-name">Cycling the City</div>
+        <div class="rec-card-sub">MacBike or Swapfiets · 30–60 min hire · Best way to explore</div>
+      </div>
+      <div class="rec-card-body">
+        Amsterdam is purpose-built for cycling — flat, well-signed, with dedicated lanes everywhere. Hire a bike from RAI area and head to Jordaan, the Museumplein, or Vondelpark. The city looks completely different from bike level and you can cover far more ground than on foot.
+        <div class="rec-card-tip">💡 Follow Dutch cycling etiquette: don't ride on footpaths, use hand signals, lock well.</div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">🌿</div>
+        <div class="rec-card-label">City Park · Lush in June</div>
+        <div class="rec-card-name">Vondelpark</div>
+        <div class="rec-card-sub">47 hectares · Free entry · Amsterdam's green lung</div>
+      </div>
+      <div class="rec-card-body">
+        Amsterdam's largest and most loved park — 47 hectares of beautiful parkland with rose gardens, ponds, and open-air theatre. In early June it's at its absolute best — lush, green, and full of locals enjoying the summer. A perfect Monday afternoon or conference-evening escape.
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-card-emoji">🏘️</div>
+        <div class="rec-card-label">Neighbourhood Walk</div>
+        <div class="rec-card-name">Jordaan District</div>
+        <div class="rec-card-sub">Amsterdam's most charming neighbourhood · Nine Streets shopping</div>
+      </div>
+      <div class="rec-card-body">
+        The Jordaan is a former working-class district turned into Amsterdam's most desirable neighbourhood. Narrow canal streets, independent bookshops, art galleries, antique markets, and the famous Nine Streets (Negen Straatjes) shopping area. The Noordermarkt runs on Saturdays.
+        <div class="rec-card-tip">💡 A 20-minute bike ride from RAI. Best explored on foot once you're there.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TIPS ══════════ -->
+<div id="tips" class="section">
+  <div class="section-header">
+    <h2>Practical Tips</h2>
+    <p>Logistics, transport, and making the most of Money20/20</p>
+  </div>
+
+  <h3 class="subsection">🚇 Getting Around</h3>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">✈️</div>
+      <div class="tip-title">Schiphol to RAI</div>
+      <div class="tip-text">Take Tram 5 direct to RAI — about 30–40 minutes, runs frequently. Or taxi (~€30–40, ~25 min). The metro (line 52) is fastest but requires a change. Uber works well in Amsterdam.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🚌</div>
+      <div class="tip-title">RAI to City Centre</div>
+      <div class="tip-text">Tram 24 runs from RAI to the city centre in ~15 minutes. The RAI area is also well-served for cycling — MacBike rental is nearby. The hotel concierge can arrange transfers.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💳</div>
+      <div class="tip-title">Paying in Amsterdam</div>
+      <div class="tip-text">Contactless card payment is universal — most places prefer it over cash. The OV-chipkaart is the easiest way to pay for public transport, but contactless bank cards work on most trams and metros too.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🗣️</div>
+      <div class="tip-title">Language</div>
+      <div class="tip-text">English is spoken virtually everywhere in Amsterdam — near-universally so in the conference, hotels, restaurants, and tourist areas. No language concern whatsoever.</div>
+    </div>
+  </div>
+
+  <h3 class="subsection">🎪 Conference Tips</h3>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">📱</div>
+      <div class="tip-title">The Connect App</div>
+      <div class="tip-text">Download the Money20/20 Connect App (powered by Experian) before travelling. Pre-book SmΔrtMeet sessions with exhibitors you want structured time with — the programme connects solution providers with strategic buyers.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🥾</div>
+      <div class="tip-title">Comfortable Shoes</div>
+      <div class="tip-text">The RAI is enormous. You'll walk 10,000+ steps a day on the conference floor. Wear comfortable shoes — there's no dress code that requires anything else. Business casual throughout.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔋</div>
+      <div class="tip-title">Battery & Charging</div>
+      <div class="tip-text">Bring a portable charger — phone battery will drain fast with the Connect App, photos, and networking. EU plug adapters needed for UK devices (Type C/F sockets in the Netherlands).</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🤝</div>
+      <div class="tip-title">Networking Strategy</div>
+      <div class="tip-text">The side events and evening parties are where the real conversations happen. Accept invitations from exhibitors selectively — the best ones are hosted by Stripe, Adyen, Visa, and Mastercard. Morning coffee queues are surprisingly good for random meetings.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📅</div>
+      <div class="tip-title">Plan Your Days</div>
+      <div class="tip-text">The full session agenda is live now at europe.money2020.com/agenda/agenda. Map out your must-attend sessions before arriving — popular sessions fill up quickly. The MoneyLab workshops require advance sign-up.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🎯</div>
+      <div class="tip-title">Quality over Quantity</div>
+      <div class="tip-text">Don't try to attend everything. Pick 3–4 sessions per day maximum and use the rest of the time for the exhibition floor, SmΔrtMeet sessions, and serendipitous conversations in the networking areas.</div>
+    </div>
+  </div>
+
+  <h3 class="subsection">🌤️ Weather & Packing</h3>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🌦️</div>
+      <div class="tip-title">June Weather</div>
+      <div class="tip-text">Early June in Amsterdam averages 16–20°C with long daylight hours (sunset around 22:00). Pack a light layer for evenings. Rain is possible — a small folding umbrella is wise. Inside the RAI it can get warm.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">👔</div>
+      <div class="tip-title">Dress Code</div>
+      <div class="tip-text">Business casual throughout the conference. Many attendees wear branded fintech gear. Evening events range from smart casual to smart. You won't need a suit — but a blazer is handy for keynote sessions.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: document.querySelector('.nav-wrap').offsetTop - 1, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
